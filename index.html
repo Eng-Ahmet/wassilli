@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <title>وصل لي - توصيل أي شيء يخطر ببالك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #f4fff8;
+      --bg-2: #ecfeff;
+      --primary: #0f766e;
+      --primary-2: #0ea5a0;
+      --accent: #f97316;
+      --accent-soft: #ffedd5;
+      --text: #102a2a;
+      --muted: #4b6767;
+      --card: #ffffff;
+      --border: #d8f1ee;
+      --ok: #16a34a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Tajawal", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 90% 10%, #ccfbf1 0%, transparent 35%),
+        radial-gradient(circle at 10% 90%, #fed7aa 0%, transparent 32%),
+        linear-gradient(150deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 65px rgba(15, 118, 110, 0.2);
+    }
+
+    .topbar {
+      padding: 14px;
+      background: linear-gradient(90deg, #0f766e, #0ea5a0);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      color: #ffffff;
+      font-family: "Changa", sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand small {
+      display: block;
+      font-family: "Tajawal", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.88;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-family: "Tajawal", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .pages {
+      padding: 22px;
+    }
+
+    .page {
+      display: none;
+      animation: rise 0.35s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .hero-panel,
+    .price-panel,
+    .card,
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .hero-panel {
+      background: linear-gradient(160deg, #0f766e 0%, #14b8a6 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      left: -45px;
+      bottom: -55px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 50%;
+    }
+
+    .hero-title {
+      font-family: "Changa", sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      margin-bottom: 8px;
+    }
+
+    .hero-text {
+      font-size: 18px;
+      line-height: 1.75;
+      margin-bottom: 14px;
+      max-width: 580px;
+    }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .price-panel h3 {
+      font-family: "Changa", sans-serif;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-family: "Changa", sans-serif;
+      font-size: 34px;
+      color: var(--accent);
+      margin: 6px 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .quick-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hero-cta {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 18px;
+      font-family: "Tajawal", sans-serif;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(90deg, #f97316, #fb923c);
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(249, 115, 22, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: pulseCta 2s ease-in-out infinite;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 28px rgba(249, 115, 22, 0.42);
+    }
+
+    @keyframes pulseCta {
+      0% {
+        box-shadow: 0 12px 24px rgba(249, 115, 22, 0.35);
+      }
+      50% {
+        box-shadow: 0 14px 30px rgba(249, 115, 22, 0.55);
+      }
+      100% {
+        box-shadow: 0 12px 24px rgba(249, 115, 22, 0.35);
+      }
+    }
+
+    .quick-item {
+      text-align: center;
+      padding: 14px 10px;
+      border-radius: 14px;
+      background: #f7fffe;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f4e4a;
+    }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 14px;
+    }
+
+    .form-card h2,
+    .card h2 {
+      font-family: "Changa", sans-serif;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: #0f3d3a;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 2px solid #d4eeeb;
+      border-radius: 12px;
+      padding: 12px 13px;
+      background: #fbfffe;
+      font-size: 16px;
+      font-family: "Tajawal", sans-serif;
+      transition: 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #14b8a6;
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 16px;
+      font-family: "Tajawal", sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: #9a3412;
+    }
+
+    .success {
+      margin-top: 12px;
+      display: none;
+      border-radius: 12px;
+      background: #ecfdf3;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+
+    .payment-note {
+      margin-top: 10px;
+      display: none;
+      border-radius: 12px;
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      color: #155e75;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+
+    .side-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .side-item {
+      background: #f7fffe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      line-height: 1.65;
+      color: #1f4e4a;
+    }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .cash-id {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px dashed #f97316;
+      background: #fff7ed;
+      color: #9a3412;
+      font-weight: 700;
+      word-break: break-all;
+      line-height: 1.7;
+    }
+
+    .qr-box {
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .qr-box img {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid #d5e8e6;
+      background: #fff;
+    }
+
+    .inline-cash {
+      margin-top: 14px;
+      border: 1px dashed #fdba74;
+      background: #fff7ed;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .inline-cash-title {
+      font-weight: 700;
+      color: #9a3412;
+      margin-bottom: 6px;
+    }
+
+    .inline-cash-id {
+      font-weight: 700;
+      color: #7c2d12;
+      word-break: break-all;
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+
+    .copy-btn {
+      border: none;
+      border-radius: 10px;
+      background: #fb923c;
+      color: #fff;
+      padding: 8px 12px;
+      font-family: "Tajawal", sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: #f97316;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.35s ease;
+      text-align: center;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-close {
+      float: left;
+      font-size: 28px;
+      font-weight: bold;
+      color: #999;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+    }
+
+    .modal-close:hover {
+      color: #333;
+    }
+
+    .modal-title {
+      font-family: "Changa", sans-serif;
+      font-size: 26px;
+      color: var(--primary);
+      margin: 12px 0;
+      clear: both;
+    }
+
+    .modal-subtitle {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .modal-text {
+      color: var(--text);
+      line-height: 1.8;
+      margin: 14px 0;
+      font-size: 15px;
+    }
+
+    .modal-highlight {
+      background: #fff3cd;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      font-weight: 700;
+      color: #9a3412;
+    }
+
+    .modal-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: white;
+      padding: 14px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      margin-top: 12px;
+      font-size: 16px;
+      transition: 0.2s ease;
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.24);
+    }
+
+    .footer-note {
+      padding: 14px 20px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .order-layout,
+      .pay-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .pages {
+        padding: 14px;
+      }
+
+      .topbar {
+        padding: 12px;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .tab-btn {
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      .hero-text {
+        font-size: 16px;
+      }
+
+      .quick-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        وصل لي
+        <small>توصيل أي شيء يخطر ببالك</small>
+      </div>
+      <nav class="tabs" aria-label="التنقل بين الصفحات">
+        <button class="tab-btn active" data-page="home">الرئيسية</button>
+        <button class="tab-btn" data-page="order">الطلب</button>
+        <button class="tab-btn" data-page="payment">الدفع</button>
+      </nav>
+    </header>
+
+    <section class="pages">
+      <article class="page active" id="home">
+        <div class="hero">
+          <div class="hero-panel">
+            <h1 class="hero-title">وصل لي</h1>
+            <p class="hero-text">
+              اطلب أي شيء يخطر ببالك من أرمناز وما حولها، ونحن نوصل طلبك بسرعة وبشكل مرتب حتى باب بيتك.
+            </p>
+            <div class="pills">
+              <span class="pill">خدمة يومية</span>
+              <span class="pill">متابعة مباشرة</span>
+              <span class="pill">سعر رمزي</span>
+            </div>
+            <button class="hero-cta" type="button" onclick="showPage('order')">
+              قدّم طلبك الآن
+            </button>
+          </div>
+
+          <div class="price-panel">
+            <h3>📍 موقع المركز</h3>
+            <div class="price" style="font-size: 18px; color: var(--primary);">طريق معرة مصرين</div>
+            <p class="muted">قبل المشفى ب100 متر<br><br>الأولوية عندنا تكون الخدمة سريعة وواضحة، والتكلفة مناسبة للجميع داخل مدينة أرمناز والمناطق القريبة.</p>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <div class="quick-item">🍔 أطعمة ومشروبات</div>
+          <div class="quick-item">🛒 مشتريات منزلية</div>
+          <div class="quick-item">📦 طرود وأغراض</div>
+        </div>
+      </article>
+
+      <article class="page" id="order">
+        <div class="order-layout">
+          <div class="form-card">
+            <h2>أرسل طلبك عبر واتساب</h2>
+
+            <div class="form-group">
+              <label for="customerName">الاسم الكامل</label>
+              <input id="customerName" type="text" placeholder="مثال: محمد أحمد" required>
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">رقم الهاتف</label>
+              <input id="customerPhone" type="tel" placeholder="مثال: 09xxxxxxxx" required>
+            </div>
+
+            <div class="form-group">
+              <label for="orderDetails">تفاصيل الطلب</label>
+              <textarea id="orderDetails" placeholder="اكتب الطلب بشكل واضح" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="address">العنوان</label>
+              <input id="address" type="text" placeholder="الحي - الشارع - أقرب نقطة دالة" required>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">ملاحظات إضافية (اختياري)</label>
+              <textarea id="notes" placeholder="وقت التوصيل المفضل أو أي تفاصيل إضافية"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentMethod">طريقة الدفع</label>
+              <select id="paymentMethod" required>
+                <option value="" selected disabled>اختر طريقة الدفع</option>
+                <option value="الدفع عند التوصيل">الدفع عند التوصيل</option>
+                <option value="شام كاش">شام كاش</option>
+              </select>
+              <p id="paymentNote" class="payment-note">الخدمة على مدار 24 ساعة عند اختيار الدفع عند التوصيل.</p>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="button" onclick="sendToWhatsApp()">إرسال الطلب الآن</button>
+              <button class="btn btn-secondary" type="button" onclick="resetForm()">تفريغ الحقول</button>
+            </div>
+
+            <div class="inline-cash">
+              <div class="inline-cash-title">بيانات شام كاش</div>
+              <div class="inline-cash-id" id="cashIdValue">1440cf3b9707a9e02beda59d4085c6f4</div>
+              <button class="copy-btn" type="button" onclick="copyCashId()">نسخ رقم الحساب</button>
+            </div>
+
+            <p id="successMsg" class="success">تم تجهيز الرسالة، سيتم فتح واتساب الآن.</p>
+          </div>
+
+          <aside class="card">
+            <h2>قبل الإرسال</h2>
+            <div class="side-list">
+              <div class="side-item">تأكد من كتابة الاسم ورقم الهاتف بشكل صحيح.</div>
+              <div class="side-item">اكتب العنوان بتفصيل حتى يصل السائق بسرعة.</div>
+              <div class="side-item">الخدمة تغطي مدينة أرمناز وما حولها.</div>
+              <div class="side-item">تكلفة التوصيل بسعر رمزي ومناسب.</div>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <article class="page" id="payment">
+        <div class="pay-grid">
+          <section class="card">
+            <h2>بيانات راك شام كاش</h2>
+            <p class="muted">يمكنك استخدام المعلومات التالية عند الدفع عبر راك شام كاش:</p>
+            <div class="cash-id" >
+              رقم الحساب:<br>
+             <p id="paymentCashId">1440cf3b9707a9e02beda59d4085c6f4</p> 
+            </div>
+            <button class="copy-btn" type="button" onclick="copyPaymentCashId()" style="margin-top: 10px;">نسخ رقم الحساب</button>
+            <p class="muted" style="margin-top:10px;">بعد التحويل، أرسل لقطة الشاشة مع اسمك عبر واتساب لتأكيد الطلب بسرعة.</p>
+          </section>
+
+     
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer-note">
+      وصل لي - خدمة توصيل داخل أرمناز وما حولها
+    </footer>
+  </main>
+
+  <!-- Passport Services Announcement Modal -->
+  <div id="passportModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closePassportModal()">&times;</button>
+          <div class="modal-title">✈️ خدمة حجز الجواز</div>
+      <div class="modal-subtitle">احجز جوازك الآن!</div>
+      
+      <div class="modal-text">
+        <strong>استخرج جوازك برحلة واحدة سهلة وآمنة</strong>
+      </div>
+
+      <div class="modal-highlight">
+        📌 الحجز بأقل سعر في سوريا<br>
+        💳 الدفع بعد إتمام الحجز بالكامل
+      </div>
+
+      <div class="modal-text">
+        <strong>⏰ ساعات التسجيل:</strong><br>
+        من الساعة 8:00 صباحاً<br>
+        إلى الساعة 8:00 مساءاً
+      </div>
+
+      <div class="modal-highlight" style="background: #ecfeff; border-color: #14b8a6; color: #155e75;">
+        📲 للتواصل عبر واتس أب:<br>
+        <strong>0959395427</strong>
+      </div>
+
+      <button class="modal-btn" onclick="contactForPassport()">
+        تواصل معنا الآن
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const PHONE_NUMBER = "963985513365";
+    const PASSPORT_PHONE = "0959395427";
+    const tabs = document.querySelectorAll(".tab-btn");
+    const pages = document.querySelectorAll(".page");
+
+    // Passport Modal Functions
+    function openPassportModal() {
+      document.getElementById("passportModal").classList.add("show");
+    }
+
+    function closePassportModal() {
+      document.getElementById("passportModal").classList.remove("show");
+    }
+
+    function contactForPassport() {
+      const message = "السلام عليكم، أود الاستفسار عن خدمة حجز الجوازات التي تقدمونها. شكراً لكم!";
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappURL = `https://wa.me/${PASSPORT_PHONE.replace(/^0/, "963")}?text=${encodedMessage}`;
+      window.open(whatsappURL, "_blank");
+      closePassportModal();
+    }
+
+    // Show passport modal after 3 seconds
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        openPassportModal();
+      }, 3000);
+    });
+
+    // Close modal when clicking outside
+    window.addEventListener("click", (event) => {
+      const modal = document.getElementById("passportModal");
+      if (event.target === modal) {
+        closePassportModal();
+      }
+    });
+
+    function showPage(pageId) {
+      pages.forEach((page) => {
+        page.classList.toggle("active", page.id === pageId);
+      });
+
+      tabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.page === pageId);
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        showPage(tab.dataset.page);
+      });
+    });
+
+    const paymentMethodSelect = document.getElementById("paymentMethod");
+    const paymentNote = document.getElementById("paymentNote");
+
+    paymentMethodSelect.addEventListener("change", () => {
+      const isCashOnDelivery = paymentMethodSelect.value === "الدفع عند التوصيل";
+      paymentNote.style.display = isCashOnDelivery ? "block" : "none";
+    });
+
+    function sendToWhatsApp() {
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const order = document.getElementById("orderDetails").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const notes = document.getElementById("notes").value.trim();
+      const paymentMethod = document.getElementById("paymentMethod").value;
+      const success = document.getElementById("successMsg");
+
+      if (!name || !phone || !order || !address || !paymentMethod) {
+        alert("يرجى ملء الحقول الأساسية: الاسم، الهاتف، الطلب، العنوان، طريقة الدفع.");
+        return;
+      }
+
+      let message = "🚚 *طلب جديد - وصل لي*\n";
+      message += "━━━━━━━━━━━━━━━━\n";
+      message += `👤 *الاسم:* ${name}\n`;
+      message += `📱 *الهاتف:* ${phone}\n`;
+      message += `📦 *الطلب:* ${order}\n`;
+      message += `🏠 *العنوان:* ${address}\n`;
+      message += `💳 *طريقة الدفع:* ${paymentMethod}\n`;
+      message += "📍 *المنطقة:* أرمناز وما حولها\n";
+
+      if (paymentMethod === "شام كاش") {
+        message += "💳 *شام كاش:* 1440cf3b9707a9e02beda59d4085c6f4\n";
+      }
+
+      if (notes) {
+        message += `📝 *ملاحظات:* ${notes}\n`;
+      }
+
+      message += "━━━━━━━━━━━━━━━━\n";
+      message += `⏰ *وقت الإرسال:* ${new Date().toLocaleString("ar-SA-u-ca-gregory")}`;
+
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappURL = `https://wa.me/${PHONE_NUMBER}?text=${encodedMessage}`;
+
+      success.style.display = "block";
+      window.open(whatsappURL, "_blank");
+    }
+
+    function resetForm() {
+      document.getElementById("customerName").value = "";
+      document.getElementById("customerPhone").value = "";
+      document.getElementById("orderDetails").value = "";
+      document.getElementById("address").value = "";
+      document.getElementById("notes").value = "";
+      document.getElementById("paymentMethod").value = "";
+      document.getElementById("paymentNote").style.display = "none";
+      document.getElementById("successMsg").style.display = "none";
+    }
+
+    function copyCashId() {
+      const cashId = document.getElementById("cashIdValue").textContent.trim();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cashId)
+          .then(() => alert("تم نسخ رقم راك شام كاش"))
+          .catch(() => alert("تعذر النسخ التلقائي، انسخ الرقم يدويًا"));
+        return;
+      }
+
+      const temp = document.createElement("textarea");
+      temp.value = cashId;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      alert("تم نسخ رقم راك شام كاش");
+    }
+
+    function copyPaymentCashId() {
+      const cashId = "1440cf3b9707a9e02beda59d4085c6f4";
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cashId)
+          .then(() => alert("تم نسخ رقم راك شام كاش"))
+          .catch(() => alert("تعذر النسخ التلقائي، انسخ الرقم يدويًا"));
+        return;
+      }
+
+      const temp = document.createElement("textarea");
+      temp.value = cashId;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      alert("تم نسخ رقم راك شام كاش");
+    }
+  </script>
+</body>
+</html>
